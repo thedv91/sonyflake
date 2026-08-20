@@ -7,9 +7,9 @@
     "declaration": false,
     "sourceMap": false,
     "strict": true,
+    "skipLibCheck": true,
     "allowSyntheticDefaultImports": true,
-    "rootDir": "src",
-    "outDir": "lib"
+    "types": ["node", "jest"]
   },
   "include": ["src/**/*.ts", "test/**/*.ts"]
 }

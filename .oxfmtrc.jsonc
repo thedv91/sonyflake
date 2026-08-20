@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "useTabs": false,
+  "tabWidth": 2,
+  "singleQuote": true,
+  "arrowParens": "always",
+  "trailingComma": "all",
+  "printWidth": 80,
+  "sortPackageJson": false,
+  // Explicit because oxfmt honours `.editorconfig` where Prettier did not, and
+  // this repo's `.editorconfig` says `insert_final_newline = false` — which
+  // contradicts every committed file. Without this override oxfmt strips the
+  // trailing newline from the whole tree.
+  "insertFinalNewline": true,
+  "ignorePatterns": [
+    "lib",
+    "coverage",
+    "pnpm-lock.yaml",
+    "CHANGELOG.md",
+    ".serena",
+  ],
+}

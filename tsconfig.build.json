@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    // What ships must run on Node, Bun, Deno, browsers and edge runtimes
+    // alike, so `src` is compiled against the language alone: no DOM, no
+    // @types/node. Reaching for a host-specific API (`process`, `Buffer`,
+    // `window`) then fails the build rather than a user's runtime. The root
+    // tsconfig keeps those ambient types because the tests, the editor and
+    // oxlint's type-aware rules need them.
+    "lib": ["ESNext"],
+    "types": []
+  },
+  "include": ["src/**/*.ts"]
+}

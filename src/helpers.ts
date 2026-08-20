@@ -1,1 +1,1 @@
-export const getNowBigInt = (): bigint => BigInt(Date.now());
+export const now = (): number => Date.now();

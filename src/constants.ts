@@ -2,22 +2,26 @@ export const Epoch = {
   UNIX: 0,
   TWITTER: 1288834974657,
   DISCORD: 1420070400000,
+  /**
+   * Default start time of Sonyflake v2: 2025-01-01 00:00:00 +0000 UTC.
+   * Upstream v1 used 2014-09-01 (1409529600000).
+   */
+  SONYFLAKE: 1735689600000,
 };
 
-export const DEFAULT_VALUE = 0;
-export const DEFAULT_SEQUENCE = DEFAULT_VALUE;
+export const DEFAULT_BITS_SEQUENCE = 8;
+export const DEFAULT_BITS_MACHINE_ID = 16;
 
-export const USIGNED_INCREASE = 1;
-export const SIGNED_INCREASE = -1;
+/** Sonyflake counts elapsed time in units of 10 msec by default. */
+export const DEFAULT_TIME_UNIT = 10;
+export const MIN_TIME_UNIT = 1;
 
-export const MACHINE_ID_BITS = 16;
-export const SEQUENCE_BITS = 8;
+export const DEFAULT_START_TIME = Epoch.SONYFLAKE;
 
-export const MACHINE_ID_MASK =
-  SIGNED_INCREASE ^ (SIGNED_INCREASE << MACHINE_ID_BITS);
-
-export const SEQUENCE_MASK =
-  SIGNED_INCREASE ^ (SIGNED_INCREASE << SEQUENCE_BITS);
-
-export const TIMESTAMP_LEFT_SHIFT = SEQUENCE_BITS + MACHINE_ID_BITS;
-export const MACHINE_ID_SHIFT = MACHINE_ID_BITS;
+/**
+ * A Sonyflake ID occupies 63 bits so that it always fits in a signed 64-bit
+ * integer, which is what the Go implementation returns.
+ */
+export const TOTAL_BITS = 63;
+export const MAX_BITS_PART = 30;
+export const MIN_BITS_TIME = 32;
