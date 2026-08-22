@@ -3,6 +3,16 @@ on:
   push:
     branches:
       - main
+
+# Publishing is authenticated by npm Trusted Publishing (OIDC), so no NPM_TOKEN
+# exists here. This requires npmjs.com > sonyflake > Settings > Trusted publisher
+# to name this repo AND this exact workflow file (.github/workflows/npm-publish.yml);
+# renaming the file breaks publishing.
+permissions:
+  contents: write # changesets/action pushes the version bump and git tags
+  pull-requests: write # ...and opens/updates the "Version Packages" PR
+  id-token: write # mints the OIDC token npm exchanges for a publish token
+
 jobs:
   npm-publish:
     name: npm-publish
@@ -11,6 +21,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v7
 
+      # `changeset publish` shells out to `pnpm publish` (package-manager-detector
+      # sees pnpm-workspace.yaml), so the OIDC exchange is pnpm's, not npm's.
+      # pnpm 11.0.x regressed it (pnpm#11513, fixed in 11.1.3); 10.x is unaffected.
       - uses: pnpm/action-setup@v6
         name: Install pnpm
         with:
@@ -20,6 +33,8 @@ jobs:
       # Node 24: @changesets/cli@3 requires ^22.11 || ^24 || >=26.
       # setup-node must run after pnpm/action-setup so its built-in pnpm cache
       # can find the package manager.
+      # Deliberately no `registry-url`: it writes an .npmrc with a literal
+      # ${NODE_AUTH_TOKEN} placeholder, which shadows the OIDC flow.
       - name: Use Node.js 24.x
         uses: actions/setup-node@v7
         with:
@@ -32,10 +47,10 @@ jobs:
       - name: Build
         run: pnpm build
 
+      # Provenance attestations are generated automatically by trusted publishing.
       - name: Publish to Registry
         uses: changesets/action@v2
         with:
           publish: pnpm release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
