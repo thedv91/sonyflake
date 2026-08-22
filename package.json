@@ -82,6 +82,6 @@
     "format": "oxfmt .",
     "format:check": "oxfmt --check .",
     "changeset": "changeset",
-    "release": "changeset publish"
+    "release": "pnpm publish --access public --no-git-checks"
   }
 }

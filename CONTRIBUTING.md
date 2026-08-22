@@ -66,9 +66,11 @@ ids rather than an exception.
 
 ## Changesets
 
-User-facing changes need a changeset. Releases are automated: merging to `main`
-lets [changesets](https://github.com/changesets/changesets) open a version PR,
-and merging that publishes to npm.
+User-facing changes need a changeset. Merging to `main` lets
+[changesets](https://github.com/changesets/changesets) open a version PR that
+bumps `package.json` and writes `CHANGELOG.md`; merging that PR does **not**
+publish. npm publishing happens only when a GitHub Release is published, and
+its tag must match the version in `package.json` (`v2.1.0` for `2.1.0`).
 
 ```sh
 pnpm changeset
