@@ -1,5 +1,11 @@
 # sonyflake
 
+## 2.0.1
+
+### Patch Changes
+
+- 2606fa1: Update development dependencies to clear `pnpm audit` findings. The published code is unchanged.
+
 ## 2.0.0
 
 ### Major Changes
